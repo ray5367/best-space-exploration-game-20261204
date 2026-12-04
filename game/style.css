@@ -1,0 +1,177 @@
+/* KESTREL DEEP — HUD, log, shop and toast styling.
+   Deep-space palette: near-black blue, ice-blue text, amber for warnings. */
+
+:root {
+  --ink: #cfe3ff;
+  --ink-dim: rgba(207, 227, 255, 0.6);
+  --panel: rgba(6, 12, 26, 0.78);
+  --line: rgba(140, 170, 220, 0.35);
+  --accent: #7ce0ff;
+  --good: #7ce0a0;
+  --bad: #ff9a7a;
+  --amber: #ffd678;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+/* ---- Top resource bar ---- */
+#hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, rgba(4, 8, 18, 0.85), rgba(4, 8, 18, 0));
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 5;
+}
+.hud-group { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hud-group.right { margin-left: auto; }
+.hud-label { font-size: 11px; letter-spacing: 0.14em; color: var(--ink-dim); }
+.hud-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar {
+  display: inline-block;
+  width: 110px; height: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; border-radius: 4px; transition: width 0.2s; }
+.bar-fill.fuel { background: var(--accent); width: 100%; }
+.bar-fill.hull { background: var(--good); width: 100%; }
+.bar-fill.low { background: var(--bad); }
+
+/* ---- Discovery log ---- */
+#log-panel {
+  position: fixed;
+  left: 14px; top: 56px;
+  width: 340px;
+  max-width: 42vw;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  z-index: 5;
+  pointer-events: none;
+}
+#log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+#log { margin: 0; padding: 0; list-style: none; }
+#log li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 3px 0;
+  border-top: 1px solid rgba(140, 170, 220, 0.12);
+  color: var(--ink);
+}
+#log li:first-child { border-top: 0; }
+#log li.good { color: var(--good); }
+#log li.bad { color: var(--bad); }
+
+/* ---- Anchorage shop ---- */
+#shop {
+  position: fixed;
+  right: 14px; top: 56px;
+  width: 300px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  z-index: 6;
+  display: none;
+}
+#shop.show { display: block; }
+#shop h2 { margin: 0 0 4px; font-size: 14px; letter-spacing: 0.08em; }
+#shop-credits { float: right; color: var(--amber); }
+.shop-hint { margin: 0 0 10px; font-size: 12px; color: var(--ink-dim); }
+.shop-rows { display: grid; gap: 6px; }
+.shop-rows button {
+  text-align: left;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: rgba(124, 224, 255, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.shop-rows button:hover { background: rgba(124, 224, 255, 0.18); }
+.shop-rows button.primary {
+  background: rgba(124, 224, 255, 0.22);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.shop-keys { margin: 8px 0 0; font-size: 11px; color: var(--ink-dim); }
+
+/* ---- Toast + controls footer ---- */
+#toast {
+  position: fixed;
+  left: 50%; bottom: 56px;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  z-index: 7;
+  max-width: 80vw;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#controls {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--ink-dim);
+  background: linear-gradient(0deg, rgba(4, 8, 18, 0.85), rgba(4, 8, 18, 0));
+  pointer-events: none;
+  z-index: 5;
+}
+#controls b { color: var(--ink); font-weight: 600; }
+
+/* Read aloud, never shown. */
+#status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  #log-panel { display: none; }
+  .hud-group .bar { width: 64px; }
+  #hud { gap: 12px; font-size: 12px; }
+}

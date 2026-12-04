@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Deep — A Star-Chart Expedition</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='28,16 6,6 12,16 6,26' fill='%237ce0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Kestrel Deep: fly the survey ship Kestrel across Vela Reach, survey six planets and recover three lost relics"></canvas>
+
+<!-- Resource bar: credits, fuel, hull, survey progress, clock. -->
+<header id="hud" aria-label="Ship status">
+  <div class="hud-group">
+    <span class="hud-label">CR</span><span id="hud-credits" class="hud-value">120 CR</span>
+  </div>
+  <div class="hud-group">
+    <span class="hud-label">FUEL</span>
+    <span class="bar"><span id="hud-fuel-bar" class="bar-fill fuel"></span></span>
+    <span id="hud-fuel" class="hud-value">100 / 100</span>
+  </div>
+  <div class="hud-group">
+    <span class="hud-label">HULL</span>
+    <span class="bar"><span id="hud-hull-bar" class="bar-fill hull"></span></span>
+    <span id="hud-hull" class="hud-value">100%</span>
+  </div>
+  <div class="hud-group">
+    <span class="hud-label">CHART</span><span id="hud-science" class="hud-value">◈ 0/6&nbsp;&nbsp;◆ 0/3</span>
+  </div>
+  <div class="hud-group right">
+    <span class="hud-label">TIME</span><span id="hud-time" class="hud-value">00:00</span>
+  </div>
+</header>
+
+<!-- Discovery log: what the expedition has found, newest first. -->
+<aside id="log-panel" aria-label="Discovery log">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="log"></ul>
+</aside>
+
+<!-- Docked at the Anchorage: refuel, repair, upgrades. -->
+<section id="shop" aria-label="Wayfarer Anchorage services">
+  <h2>WAYFARER ANCHORAGE <span id="shop-credits">120 CR</span></h2>
+  <p class="shop-hint">Docked. Spend credits, then undock with E.</p>
+  <div class="shop-rows">
+    <button id="shop-fuel" type="button">Refuel</button>
+    <button id="shop-repair" type="button">Repair hull</button>
+    <button id="shop-tank" type="button">Extended Tanks</button>
+    <button id="shop-shield" type="button">Ablative Shield</button>
+    <button id="shop-scanner" type="button">Long-Range Scanner</button>
+    <button id="shop-undock" type="button" class="primary">Undock (E)</button>
+  </div>
+  <p class="shop-keys">Keys: 1 tanks · 2 shield · 3 scanner · F refuel is the top button</p>
+</section>
+
+<!-- Transient toast for autopilot, warnings and denials. -->
+<div id="toast" role="status"></div>
+
+<footer id="controls">
+  <span><b>WASD / ←↑→↓</b> fly</span>
+  <span><b>E</b> survey / dock</span>
+  <span><b>Click</b> autopilot</span>
+  <span><b>Space</b> brake</span>
+  <span><b>P</b> pause</span>
+  <span><b>M</b> sound</span>
+</footer>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
