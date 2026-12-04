@@ -1,8 +1,14 @@
 # Kestrel Deep — A Star-Chart Expedition
 
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/ray5367/best-space-exploration-game-20261204/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/ray5367/best-space-exploration-game-20261204/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
 A complete, original 2D space exploration game for the make.fun bounty
 **“Make the best space exploration game”** (best-space-exploration-game-20261204-1200).
 It runs offline in a desktop browser from static files, with no network request.
+
+Built for the [make.fun bounty — Make the best space exploration game](https://make.fun/bounty/best-space-exploration-game-20261204-1200).
 
 ## The game
 
